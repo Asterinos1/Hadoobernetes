@@ -29,7 +29,7 @@ if "%MINIKUBE_IP%"=="" (
 )
 echo    Minikube IP: %MINIKUBE_IP%
 
-set HOSTS_ENTRY=%MINIKUBE_IP% kc.minikube.local minio.minikube.local minio-console.minikube.local
+set HOSTS_ENTRY=%MINIKUBE_IP% api.minikube.local kc.minikube.local minio.minikube.local minio-console.minikube.local
 
 :: ------------------------------------------------------------------ ::
 :: Add host entries if not already present                             ::

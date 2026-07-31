@@ -3,13 +3,10 @@
 # Hadoobernetes
 **Cloud-Native Distributed MapReduce Engine running on Kubernetes.**
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/downloads/)
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-Minikube-blue?logo=kubernetes)](https://kubernetes.io/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Framework-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
-[![Docker](https://img.shields.io/badge/Docker-Desktop-blue?logo=docker)](https://www.docker.com/)
-[![MinIO](https://img.shields.io/badge/MinIO-S3--Storage-red?logo=minio)](https://min.io/)
-[![Keycloak](https://img.shields.io/badge/Keycloak-IAM-orange?logo=keycloak)](https://www.keycloak.org/)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/downloads/) [![Minikube 1.38.0](https://img.shields.io/badge/Minikube-1.38.0-blue?logo=kubernetes)](https://kubernetes.io/) [![FastAPI 0.110.0](https://img.shields.io/badge/FastAPI-0.110.0-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Docker 29.4.2](https://img.shields.io/badge/Docker-29.4.2-blue?logo=docker)](https://www.docker.com/) [![MinIO 2025-04-22](https://img.shields.io/badge/MinIO-2025--04--22-red?logo=minio)](https://min.io/) [![Keycloak 26.5.7](https://img.shields.io/badge/Keycloak-26.5.7-orange?logo=keycloak)](https://www.keycloak.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 
 A cloud-native, microservices-based MapReduce system designed to run on container orchestration platforms. 
 
@@ -122,17 +119,24 @@ bash init_scripts/minikube-init.sh
 kubectl apply -f ./deployment/k8s_resources/ -R
 ```
 
-Open your network ingress tunnel in a separate terminal tab to route controller traffic:
+Configure the local routing for the service domains. You can do this in one of two ways:
 
-```bash
-sudo kubectl --kubeconfig ~/.kube/config port-forward --namespace=ingress-nginx service/ingress-nginx-controller 80:80 --address 0.0.0.0
+#### Option A: Automated Script (Recommended for Windows/WSL2)
+Run the helper script from an **Administrator** command prompt or PowerShell window on Windows:
+```cmd
+init_scripts\configure-hosts.bat
 ```
+This automatically queries WSL for the Minikube IP, registers the domains to it in your hosts file, and disables WSL hosts generation to prevent overrides. **Note:** If using this option, you do not need to run the `kubectl port-forward` command.
 
-Add the following local mapping line to your system `hosts` file:
-
-```text
-127.0.0.1 api.minikube.local kc.minikube.local minio.minikube.local minio-console.minikube.local
-```
+#### Option B: Manual Tunnel & Hosts Mapping
+1. Open your network ingress tunnel in a separate terminal tab inside WSL to route traffic:
+   ```bash
+   sudo kubectl --kubeconfig ~/.kube/config port-forward --namespace=ingress-nginx service/ingress-nginx-controller 80:80 --address 0.0.0.0
+   ```
+2. Manually add the following local mapping line to your Windows `hosts` file (`C:\Windows\System32\drivers\etc\hosts`):
+   ```text
+   127.0.0.1 api.minikube.local kc.minikube.local minio.minikube.local minio-console.minikube.local
+   ```
 
 ### Direct Service Consoles
 
@@ -164,17 +168,19 @@ Authenticate with Keycloak to obtain a Bearer token:
 hadoob login --username testuser --password test
 ```
 
-### 3. File Uploads
+### 3. File Uploads (Optional)
 
-Upload your input data manually if needed (the submission command also handles this automatically):
+You can manually stage arbitrary files into your isolated storage directory in MinIO using the `upload` command:
 
 ```bash
 hadoob upload ./examples/input1.txt remote_folder/input1.txt
 ```
+> [!NOTE]
+> The `hadoob submit` command automatically stages your input datasets and execution scripts to `staged_inputs/data` and `staged_inputs/code` under your isolated user path in MinIO. Manual uploading is not required for submitting jobs.
 
 ### 4. Submit a Job
 
-Submit the Map-Reduce job by specifying the desired worker splits, input path, and execution code:
+Submit the Map-Reduce job by specifying the desired worker splits, local input path, and execution code:
 
 ```bash
 hadoob submit --mappers 2 --reducers 1 --input-file ./examples/input1.txt --code ./examples/wordcount.py
@@ -193,11 +199,12 @@ hadoob abort <job_id>
 
 ### 6. Downloading Outputs
 
-Once the job status registers as `completed`, pull the results file back locally:
+Once the job status registers as `completed`, the reducer output files will be located at `staged_inputs/outputs/part_{reduce_id}.json` under your isolated user folder in MinIO. Pull the results file back locally:
 
 ```bash
-hadoob download <remote_path> ./local_output.txt
+hadoob download staged_inputs/outputs/part_0.json ./local_output.txt
 ```
+*(The CLI automatically prepends your Keycloak `user_id` namespace prefix to the remote path, so do not include `users/{user_id}/` in the remote path argument.)*
 
 ---
 
