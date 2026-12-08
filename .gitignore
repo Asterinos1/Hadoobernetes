@@ -1,64 +1,91 @@
-*.pyc
-.vscode
+# ==============================================================================
+# Python Bytecode & Packaging
+# ==============================================================================
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-.venv/
-*/.venv/
-env/
-venv/
-mapreduce/
-
-# =========================
-# Project Specific (CLI)
-# =========================
-*.egg-info/
-cli/hadoob.egg-info/
 build/
 dist/
+*.egg-info/
 *.egg
 
-# =========================
-# Testing
-# =========================
+# ==============================================================================
+# Virtual Environments
+# ==============================================================================
+.venv/
+venv/
+env/
+ENV/
+/mapreduce/
+
+# ==============================================================================
+# Testing, Linting & Type Checking
+# ==============================================================================
 .pytest_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 .tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
 
-# =========================
-# OS & Editors
-# =========================
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-*.swp
+# ==============================================================================
+# Project Runtime & Benchmark Artifacts
+# ==============================================================================
+temp_hadoob/
+local_output*
+test_file.txt
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
 
-# =========================
-# Secrets & Local Configs
-# =========================
+# ==============================================================================
+# Secrets & Local Configurations
+# ==============================================================================
 .env
+.env.*
+!.env.example
 *.pem
 *.key
 auth.json
+kubeconfig
+*.kubeconfig
 
-#other stuff
-test_file.txt
+# ==============================================================================
+# Local Reports & Scratch Notes
+# ==============================================================================
+/docs/
 *.pdf
-*.md
-!README.md
-# =========================
+TODO.md
+NOTES.md
+architecture_assessment.md
+
+# ==============================================================================
+# OS & Editors
+# ==============================================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==============================================================================
 # Agentic / AI Tooling
-# =========================
+# ==============================================================================
 .agents/
 graphify-out/
 .graphifyignore
 .antigravityignore
-.mypy_cache
-.pytest_cache
 .codex*
 .claude/
 CLAUDE.md
@@ -68,5 +95,3 @@ AGENTS.md
 .aider*
 .windsurf/
 .github/copilot-instructions.md
-architecture_assessment.md
-docs/

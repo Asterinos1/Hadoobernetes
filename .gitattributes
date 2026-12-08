@@ -1,0 +1,52 @@
+# ==============================================================================
+# Default Behavior
+# Normalize text files to LF across Windows, WSL2, and Linux Docker builds.
+# ==============================================================================
+* text=auto eol=lf
+
+# ==============================================================================
+# Source Code, Scripts & Configs (Explicit LF)
+# ==============================================================================
+*.py         text eol=lf diff=python
+*.sh         text eol=lf
+Dockerfile   text eol=lf
+*.Dockerfile text eol=lf
+*.yaml       text eol=lf
+*.yml        text eol=lf
+*.json       text eol=lf
+*.toml       text eol=lf
+*.cfg        text eol=lf
+*.ini        text eol=lf
+*.sql        text eol=lf
+*.md         text eol=lf
+*.txt        text eol=lf
+
+# ==============================================================================
+# Windows Scripts (Explicit CRLF)
+# ==============================================================================
+*.bat        text eol=crlf
+*.cmd        text eol=crlf
+*.ps1        text eol=crlf
+
+# ==============================================================================
+# Binary Files
+# ==============================================================================
+*.png        binary
+*.jpg        binary
+*.jpeg       binary
+*.gif        binary
+*.ico        binary
+*.pdf        binary
+*.gz         binary
+*.tar        binary
+*.zip        binary
+*.whl        binary
+*.db         binary
+*.sqlite     binary
+*.sqlite3    binary
+
+# ==============================================================================
+# GitHub Linguist & Diff Settings
+# ==============================================================================
+# Exclude the 10.6 MB validation corpus from PR diffs and language statistics
+dataset.txt  linguist-generated=true -diff

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Hadoobernetes: Cloud-Native Distributed MapReduce Engine on Kubernetes"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Asterinos
+    family-names: Karalis
+    affiliation: Technical University of Crete
+  - given-names: Konstantinos
+    family-names: Ktistakis
+    affiliation: Technical University of Crete
+  - name: iribiriee
+repository-code: "https://github.com/Asterinos1/Hadoobernetes"
+abstract: >-
+  A cloud-native, microservices-based distributed MapReduce computational engine
+  running on Kubernetes, integrating FastAPI orchestration, Keycloak OAuth2/OIDC
+  authentication, PostgreSQL state management, and MinIO S3 object storage.
+keywords:
+  - mapreduce
+  - kubernetes
+  - distributed-systems
+  - cloud-native
+  - fastapi
+  - minio
+  - keycloak
+license: MIT
+version: 0.1.0

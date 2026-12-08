@@ -1,0 +1,90 @@
+# ==============================================================================
+# Version Control
+# ==============================================================================
+.git
+.gitignore
+.gitattributes
+
+# ==============================================================================
+# Python Bytecode, Caches & Build Artifacts
+# ==============================================================================
+**/__pycache__
+**/*.py[cod]
+**/*$py.class
+**/*.so
+**/*.egg-info
+**/*.egg
+build
+dist
+
+# ==============================================================================
+# Virtual Environments
+# ==============================================================================
+**/.venv
+**/venv
+**/env
+**/ENV
+mapreduce
+
+# ==============================================================================
+# Tests, Benchmarks & Validation Datasets
+# ==============================================================================
+**/tests
+**/test_*.py
+**/run_tests.sh
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.tox
+**/.nox
+.coverage
+.coverage.*
+coverage.xml
+htmlcov
+conftest.py
+benchmark.py
+dataset.txt
+examples
+
+# ==============================================================================
+# Runtime Temp Files, Databases & Secrets
+# ==============================================================================
+temp_hadoob
+local_output*
+test_file.txt
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+.env
+.env.*
+*.pem
+*.key
+auth.json
+kubeconfig
+*.kubeconfig
+
+# ==============================================================================
+# Documentation, IDE & Local Tooling
+# ==============================================================================
+README.md
+LICENSE
+CITATION.cff
+docs
+**/*.md
+**/*.pdf
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.agents
+.claude
+.cursor
+.windsurf
+graphify-out
