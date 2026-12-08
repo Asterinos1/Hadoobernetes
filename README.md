@@ -88,13 +88,15 @@ graph TD
 │   ├── wordcount.py     # Example: Word count Mapper/Reducer
 │   ├── vowelcount.py    # Example: Vowel count Mapper/Reducer
 │   ├── input1.txt       # Example input text block
-│   └── input2.txt       # Example input text block
+│   ├── input2.txt       # Example input text block
+│   └── input_vowels.txt # Example vowel-counting input text
 ├── deployment/          # Kubernetes YAML specs, ingress controllers & tests
 ├── init_scripts/        # Shell scripts for minikube cluster initialization
 ├── docs/                # Project reports, benchmark results & PDF (git-ignored)
 ├── benchmark.py         # Comprehensive local MapReduce & API benchmark suite
 ├── dataset.txt          # Default local validation text corpus (10.6 MB)
-├── TODO.md              # Project status and implementation todo list
+├── CITATION.cff         # Academic citation metadata
+├── LICENSE              # MIT License
 └── README.md            # Project documentation and setup guide
 ```
 
@@ -224,7 +226,7 @@ python benchmark.py
 | **Map-Reduce Scales** | File sizes: 10 MB, 100 MB, 1 GB, 5 GB, 10 GB | Measures multi-process scaling profiles |
 | **Worker Layouts** | 1 Mapper / Reducer vs. 4 Mappers / Reducers | Evaluates parallel speedups and multi-core efficiency |
 
-*Benchmark validation results, tables, and analysis plots are automatically updated and compiled into [docs/report.pdf](file:///C:/Users/PC/Documents/GitHub/Hadoobernetes/docs/report.pdf).*
+*Benchmark validation results, tables, and analysis plots are automatically updated and compiled locally into `docs/report.pdf` (requires `docs/report.tex` and `pdflatex`).*
 
 ---
 
